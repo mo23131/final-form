@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<title>طلباتي</title>
+		<link rel="stylesheet" href="css/style.css" />
+		<style>
+			/* زر إضافة الطلب */
+			#addOrderBtn {
+				padding: 12px 32px;
+				font-size: 18px;
+				background: #d4a030;
+				color: #fff;
+				border: none;
+				border-radius: 8px;
+				cursor: pointer;
+				margin-bottom: 20px;
+				transition: background 0.2s;
+			}
+			#addOrderBtn:hover {
+				background: #b88c1d;
+			}
+			/* عداد الطلبات */
+			#orders-counter {
+				display: block;
+				text-align: center;
+				font-size: 2em;
+				color: #d4a030;
+				margin-bottom: 20px;
+			}
+			#no-orders-message {
+				text-align: center;
+				color: #c0392b;
+				font-size: 1.2em;
+				margin-top: 40px;
+			}
+		</style>
+	</head>
+
+	<body>
+		<!-- Header -->
+		<header class="navbar">
+			<div class="logo"><a href="main.html">BrandName</a></div>
+
+			<nav>
+				<ul>
+					<li><a href="menu.html#meats">Meats</a></li>
+					<li><a href="menu.html#main-dishes">Main Dishes</a></li>
+					<li><a href="menu.html#sandwiches">Sandwiches</a></li>
+					<li><a href="menu.html#offers">Offers</a></li>
+				</ul>
+			</nav>
+			<div class="top-links" id="top-links">
+				<a href="login.html">Login</a>
+				<a href="custom.html">Customer Service</a>
+				<a href="profile.html">Profile</a>
+				<a href="admin_access.html">Admin</a>
+			</div>
+		</header>
+
+		<div class="page-content-container">
+			<div class="orders-section-title section-title">
+				<h2>طلباتي</h2>
+			</div>
+			<div id="orders-list">
+				<span id="orders-counter">0</span>
+				<p id="no-orders-message">لا يوجد لديك أي طلبات سابقة.</p>
+			</div>
+		</div>
+
+		<script src="script.js"></script>
+		<script>
+			// عرض عداد الطلبات من localStorage
+			const counterEl = document.getElementById("orders-counter");
+			const noOrdersMsg = document.getElementById("no-orders-message");
+			let ordersCount = parseInt(localStorage.getItem("ordersCount") || "0");
+			counterEl.textContent = ordersCount;
+			if (ordersCount > 0) {
+				noOrdersMsg.style.display = "none";
+			} else {
+				noOrdersMsg.style.display = "block";
+			}
+		</script>
+	</body>
+</html>

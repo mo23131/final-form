@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>FastFresh • Feedback</title>
+		<link rel="stylesheet" href="styles.css" />
+		<link rel="stylesheet" href="css/style.css" />
+	</head>
+	<body>
+		<header class="navbar">
+			<div class="logo"><a href="main.html">BrandName</a></div>
+
+			<nav>
+				<ul>
+					<li><a href="menu.html#meats">Meats</a></li>
+					<li><a href="menu.html#main-dishes">Main Dishes</a></li>
+					<li><a href="menu.html#sandwiches">Sandwiches</a></li>
+					<li><a href="menu.html#offers">Offers</a></li>
+				</ul>
+			</nav>
+			<div class="top-links" id="top-links">
+				<a href="login.html">Login</a>
+				<a href="custom.html">Customer Service</a>
+				<a href="profile.html">Profile</a>
+				<a href="order.html">Order</a>
+				<a href="admin_access.html">Admin</a>
+			</div>
+		</header>
+
+		<main class="container">
+			<form class="form" id="feedbackForm" novalidate>
+				<h2>Feedback</h2>
+				<p class="muted">Tell us what you think. Your message helps us improve!</p>
+				<div class="field">
+					<label for="fbName">Name</label>
+					<input id="fbName" type="text" required placeholder="Your name" />
+					<div class="error" data-error="fbName"></div>
+				</div>
+				<div class="field">
+					<label for="fbEmail">Email</label>
+					<input id="fbEmail" type="email" required placeholder="you@example.com" />
+					<div class="error" data-error="fbEmail"></div>
+				</div>
+				<div class="field">
+					<label for="fbMessage">Message</label>
+					<textarea
+						id="fbMessage"
+						required
+						placeholder="Type your message…"
+					></textarea>
+					<div class="error" data-error="fbMessage"></div>
+				</div>
+				<button class="btn" type="submit">Send</button>
+				<div class="success" id="feedbackSuccess" hidden>
+					Thanks! We received your message.
+				</div>
+			</form>
+
+			<section class="container" style="padding: 0">
+				<h2 style="margin: 1rem 0">Recent feedback (local)</h2>
+				<div id="recentFeedbackBox" class="grid"></div>
+				<div id="feedbackList" class="grid"></div>
+			</section>
+		</main>
+		<script src="script.js"></script>
+		<script src="app.js"></script>
+		<script>
+			setActive("Feedback");
+			initFeedback();
+		</script>
+	</body>
+</html>
